@@ -1,0 +1,200 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #FFDEE9, #B5FFFC);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 50px 20px 30px 20px;
+    animation: fadeIn 2s ease-in;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: #FF69B4;
+    transition: transform 0.3s;
+}
+
+header h1:hover {
+    transform: scale(1.1);
+}
+
+.gallery {
+    text-align: center;
+    margin: 40px 20px;
+}
+
+.photos {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.photos img {
+    width: 200px;
+    border-radius: 15px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.photos img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.5);
+}
+
+.messages {
+    text-align: center;
+    margin: 40px 20px;
+}
+
+.message-card {
+    background: #FFD6E0;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px auto;
+    width: 300px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.message-card:hover {
+    transform: scale(1.05);
+    background: #FFB6C1;
+}
+
+footer {
+    margin: 50px 0;
+    font-size: 0.9rem;
+    color: #FF69B4;
+}
+
+/* Animación fade-in */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Corazones flotantes */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(-45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: 10px; top: 0; }
+
+.heart:nth-child(2), .heart:nth-child(4) {
+    background: #D8B4FE;
+}
+.heart:nth-child(2)::before, .heart:nth-child(2)::after,
+.heart:nth-child(4)::before, .heart:nth-child(4)::after {
+    background: #D8B4FE;
+}
+
+.heart:nth-child(3), .heart:nth-child(5) {
+    background: #FFC0CB;
+}
+.heart:nth-child(3)::before, .heart:nth-child(3)::after,
+.heart:nth-child(5)::before, .heart:nth-child(5)::after {
+    background: #FFC0CB;
+}
+
+@keyframes float {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateX(200px) translateY(-800px) rotate(-45deg); opacity: 0; }
+}
+
+.heart:nth-child(1) { left: 10%; animation-duration: 5s; }
+.heart:nth-child(2) { left: 30%; animation-duration: 6s; }
+.heart:nth-child(3) { left: 50%; animation-duration: 7s; }
+.heart:nth-child(4) { left: 70%; animation-duration: 5.5s; }
+.heart:nth-child(5) { left: 90%; animation-duration: 6.5s; }
+
+
+.letter {
+    text-align: center;
+    margin: 40px 20px;
+}
+
+.letter-card {
+    background: linear-gradient(135deg, #FFB6C1, #FFD6E0);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 700px;
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.letter-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 25px rgba(255, 105, 180, 0.5);
+}
+
+.letter h2 {
+    color: #FF69B4;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+/* Efecto de escribir letra por letra */
+.typewriter {
+    display: inline-block;
+    overflow: hidden;            /* Esconde el texto que aún no aparece */
+    border-right: 2px solid #FF69B4; /* Cursor */
+    white-space: nowrap;
+    animation: typing 8s steps(120, end), blink 0.75s step-end infinite;
+}
+
+/* Animación de escritura */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Parpadeo del cursor */
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+audio {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    z-index: 10;
+}
